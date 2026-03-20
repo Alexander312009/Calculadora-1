@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Sitio Web</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000000;
+            color: white;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        nav {
+            background-color: #ff94e0;
+            padding: 10px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #000000;
+        }
+
+        .calculadora {
+            margin-top: 20px;
+            background: #222;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        input, select {
+            padding: 5px;
+            margin: 5px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            background: #ff94e0;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: white;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="servicio.html">Servicio</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="calculo.html">Calculo</a>
+        <a href="galeria.html">Galeria</a>
+    </nav>
+
+    <h1>Bienvenido a GO</h1>
+
+    <!-- CALCULADORA BÁSICA -->
+    <div class="calculadora">
+        <h2>Calculadora</h2>
+        
+        <input type="number" id="num1" placeholder="Número 1">
+        <input type="number" id="num2" placeholder="Número 2">
+        <br>
+
+        <button onclick="sumar()">+</button>
+        <button onclick="restar()">-</button>
+        <button onclick="multiplicar()">*</button>
+        <button onclick="dividir()">/</button>
+
+        <h3 id="resultado">Resultado: </h3>
+    </div>
+
+    <!-- CONVERSOR DE TEMPERATURA COMPLETO -->
+    <div class="calculadora">
+        <h2>Conversor de Temperatura</h2>
+
+        <input type="number" id="temp" placeholder="Valor">
+
+        <select id="origen">
+            <option value="C">Celsius</option>
+            <option value="F">Fahrenheit</option>
+            <option value="K">Kelvin</option>
+        </select>
+
+        <select id="destino">
+            <option value="C">Celsius</option>
+            <option value="F">Fahrenheit</option>
+            <option value="K">Kelvin</option>
+        </select>
+
+        <br>
+
+        <button onclick="convertirTemp()">Convertir</button>
+
+        <h3 id="resultadoTemp">Resultado: </h3>
+    </div>
+
+    <script>
+        function sumar() {
+            let a = parseFloat(document.getElementById("num1").value);
+            let b = parseFloat(document.getElementById("num2").value);
+            document.getElementById("resultado").innerText = "Resultado: " + (a + b);
+        }
+
+        function restar() {
+            let a = parseFloat(document.getElementById("num1").value);
+            let b = parseFloat(document.getElementById("num2").value);
+            document.getElementById("resultado").innerText = "Resultado: " + (a - b);
+        }
+
+        function multiplicar() {
+            let a = parseFloat(document.getElementById("num1").value);
+            let b = parseFloat(document.getElementById("num2").value);
+            document.getElementById("resultado").innerText = "Resultado: " + (a * b);
+        }
+
+        function dividir() {
+            let a = parseFloat(document.getElementById("num1").value);
+            let b = parseFloat(document.getElementById("num2").value);
+            if (b === 0) {
+                document.getElementById("resultado").innerText = "No se puede dividir entre 0";
+            } else {
+                document.getElementById("resultado").innerText = "Resultado: " + (a / b);
+            }
+        }
+
+        function convertirTemp() {
+            let valor = parseFloat(document.getElementById("temp").value);
+            let origen = document.getElementById("origen").value;
+            let destino = document.getElementById("destino").value;
+            let resultado;
+
+            // Convertir a Celsius primero
+            if (origen === "C") {
+                resultado = valor;
+            } else if (origen === "F") {
+                resultado = (valor - 32) * 5/9;
+            } else if (origen === "K") {
+                resultado = valor - 273.15;
+            }
+
+            // Convertir de Celsius a destino
+            if (destino === "C") {
+                resultado = resultado;
+            } else if (destino === "F") {
+                resultado = (resultado * 9/5) + 32;
+            } else if (destino === "K") {
+                resultado = resultado + 273.15;
+            }
+
+            document.getElementById("resultadoTemp").innerText =
+                "Resultado: " + resultado.toFixed(2) + " °" + destino;
+        }
+    </script>
+
+</body>
+</html>
